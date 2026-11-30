@@ -51,8 +51,10 @@ $jumlah_data= mysqli_num_rows($hasil);
 </head>
 <body>
     <h1>Data Anggota</h1>
-    <table border>
+    <a href="form_anggota.php">Tambah Anggota</a>
+    <br><table border></br>
         <tr>
+            <th>Id</th>
             <th>Nomor Anggota</th>
             <th>Nama Anggota</th>
             <th>Alamat Email</th>
@@ -63,20 +65,23 @@ $jumlah_data= mysqli_num_rows($hasil);
         </tr>
         <?php 
         $no = 1; 
-        while ($baris = mysqli_fetch_assoc($hasil)) {?>
+        while ($data = mysqli_fetch_assoc($hasil)) {?>
         <tr>
             <td><?php echo $no++; ?></td>
-            <td><?php echo htmlspecialchars($baris["nama_lengkap"]); ?></td>
-            <td><?php echo htmlspecialchars($baris["email"]); ?></td>
-            <td><?php echo htmlspecialchars($baris["no_hp"]); ?></td>
-            <td><?php echo htmlspecialchars($baris["jenis_anggota"]); ?></td>
-            <td><?php echo htmlspecialchars($baris["alamat"]); ?></td>
+            <td><?php echo htmlspecialchars($data["no_anggota"]); ?></td>
+            <td><?php echo htmlspecialchars($data["nama_lengkap"]); ?></td>
+            <td><?php echo htmlspecialchars($data["email"]); ?></td>
+            <td><?php echo htmlspecialchars($data["no_hp"]); ?></td>
+            <td><?php echo htmlspecialchars($data["jenis_anggota"]); ?></td>
+            <td><?php echo htmlspecialchars($data["alamat"]); ?></td>
             
             <td>
-                <a href="detail.php?id=<?php echo (int) $baris["id"]; ?>">Detail</a>
-                <form class="inline" action="hapus.php" method="POST"
-                    onsubmit="return confirm('Yakin ingin menghapus data ini?');">
-                    <input type="hidden" name="id" value="<?php echo (int) $baris["id"]; ?>">
+                
+                <a href="edit_anggota.php?id=<?= $data['id']; ?>">
+                    Edit
+                </a>
+                <form action="hapus_anggota.php" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                    <input type="hidden" name="no_id" value="<?php echo $data["id"]; ?>">
                     <button type ="submit">Hapus</button>
                 </form>
             </td>

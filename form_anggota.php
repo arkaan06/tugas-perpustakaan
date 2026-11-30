@@ -47,6 +47,7 @@ $status = isset($_GET['status']) ? $_GET['status']: '';
 </head>
 <body>
     <h1>Form Pendaftaran Anggota Perpustakaan</h1>
+    <button><a href="data.php">Lihat Data Anggota</a></button>
 
     <?php if ($status === 'success') { ?>
         <p class= "sukses">Data berhasil disimpan ke database.</p>
