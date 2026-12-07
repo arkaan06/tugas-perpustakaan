@@ -1,5 +1,7 @@
 <?php
+
 require_once "koneksi.php";
+require_once "auth.php";
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: data.php");

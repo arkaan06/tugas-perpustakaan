@@ -1,7 +1,7 @@
 <?php
 
 require_once "koneksi.php";
-
+require_once "auth.php";
 
 $id= $_GET['id'];
 
