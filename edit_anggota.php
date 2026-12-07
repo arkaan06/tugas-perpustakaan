@@ -36,7 +36,7 @@ $data = mysqli_fetch_assoc($result);
     <label>Nomor Anggota</label><br>
     <input type="text" name="no_anggota"
         value="<?= htmlspecialchars($data['no_anggota']); ?>"
-        maxlength="15" required
+        maxlength="15" required>
     <br><br>
 
     <label>Nama Lengkap</label><br>
